@@ -3,12 +3,26 @@
 import { useState } from "react";
 import Link from "next/link";
 
+type Errors = {
+    name?: string;
+    email?: string;
+    password?: string;
+    confirmpassword?: string;
+}
+
 export default function RegisterPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [error, setError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [error, setError] = useState<Errors>({});
+
+  const validateForm = (): Errors =>{
+    const newErrors: Errors = {};
+
+  }
 
   const handleSubmit = () => {};
 
@@ -55,7 +69,6 @@ export default function RegisterPage() {
           onChange={(e) => setConfirmPassword(e.target.value)}
           className={inputStyle}
         />
-        {error && <p className="text-sm text-red-600">{error}</p>}
         <button
           type="submit"
           className="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition"
